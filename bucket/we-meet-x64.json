@@ -1,5 +1,5 @@
 {
-    "version":  "3.49.1.410",
+    "version":  "3.49.3.407",
     "description":  "Tencent Meeting (64-bit)",
     "homepage":  "https://meeting.tencent.com/",
     "license":  {
@@ -10,8 +10,8 @@
                                        "url":  "https://raw.githubusercontent.com/zhy617/my-scoop-bucket/master/LICENSE#/wemeet-bootstrap.txt",
                                        "hash":  "sha256:6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
                                        "pre_install":  [
-                                                           "$packageUrl = \u0027https://updatecdn.meeting.qq.com/cos/b23c1f5388a251ca939d93afe30bf946/TencentMeeting_0300000000_3.49.1.410_x86_64.publish.officialwebsite.exe\u0027",
-                                                           "$packageSha256 = \u0027651742b45ae2baf9ec570e1c9991738b396b041d6c90fa53532ea1913dee554a\u0027",
+                                                           "$packageUrl = \u0027https://updatecdn.meeting.qq.com/cos/54c9b40e6f96de55a1773574d6e8804b/TencentMeeting_0300000000_3.49.3.407_x86_64.publish.officialwebsite.exe\u0027",
+                                                           "$packageSha256 = \u0027226e4eaa42bcf2114d281b389bd689f4e3f8d1435c186849b4b1c46b483c9301\u0027",
                                                            "# Self-contained package downloader (PowerShell 5.1+).",
                                                            "function Invoke-WeMeetDownload {",
                                                            "    [CmdletBinding()]",
