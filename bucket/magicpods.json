@@ -1,10 +1,10 @@
 {
-    "version": "2.0.99.0",
+    "version": "2.0.100.0",
     "description": "Check AirPods battery on Windows with popup animation, noise control, hotkeys, and more.",
     "homepage": "https://magicpods.app/",
     "license": "Proprietary",
     "url": "https://magicpods.app/installer/MagicPods.appinstaller#/MagicPods.appinstaller",
-    "hash": "70c3efe6dea330425bff2394ae40f3bf03e58b65edcf55ba4869e1fa9cd30f80",
+    "hash": "9e458841beb1af473be217e04da26f64928d054b9d9b329ea3b668748a0f754e",
     "installer": {
         "script": [
             "Add-AppxPackage -Path \"$dir\\MagicPods.appinstaller\" -AppInstallerFile",
