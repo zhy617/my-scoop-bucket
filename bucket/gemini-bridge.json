@@ -1,0 +1,83 @@
+{
+    "version": "0.1.9",
+    "description": "A bridge solution designed for Gemini that uses MCP to remotely access your PC's file system or execute scripts.",
+    "homepage": "https://github.com/Sword-New-New/Gemini-Bridge",
+    "license": "MIT",
+    "notes": [
+        "Run 'gemini-bridge app' (or use the Start Menu shortcut) to launch the Windows desktop companion.",
+        "For Chrome/Edge/Brave, load the unpacked extension from '$dir\\extension-chromium' and run: gemini-bridge install-host --chrome-id <EXTENSION_ID>",
+        "For a free HTTPS tunnel, install cloudflared (scoop install cloudflared) and run: gemini-bridge tunnel"
+    ],
+    "suggest": {
+        "Python 3.11+": "python",
+        "Cloudflare Tunnel": "cloudflared"
+    },
+    "url": [
+        "https://github.com/Sword-New-New/Gemini-Bridge/archive/refs/tags/v0.1.9.zip",
+        "https://github.com/Sword-New-New/Gemini-Bridge/releases/download/v0.1.9/gemini-bridge-chromium.zip"
+    ],
+    "hash": [
+        "78daf49d6930de1785610e38efed574ed740c399501e636357c96cc83db2ec80",
+        "4739a6494fcc6be70bff2a68b500687a4416059189affe163164698374f0bbd6"
+    ],
+    "extract_dir": [
+        "Gemini-Bridge-0.1.9",
+        ""
+    ],
+    "extract_to": [
+        "",
+        "extension-chromium"
+    ],
+    "installer": {
+        "script": [
+            "$venv = \"$dir\\venv\"",
+            "$python = \"$venv\\Scripts\\python.exe\"",
+            "if (!(Test-Path $python)) {",
+            "    & python -m venv $venv",
+            "    if ($LASTEXITCODE -ne 0) { throw 'Failed to create Python virtual environment. Ensure Python 3.11+ is installed.' }",
+            "}",
+            "& $python -m pip install \"$dir\\backend[desktop]\"",
+            "if ($LASTEXITCODE -ne 0) { throw 'Failed to install gemini-bridge backend.' }",
+            "$pkgRoot = (& $python -c \"import gemini_bridge, pathlib; print(pathlib.Path(gemini_bridge.__file__).parent)\").Trim()",
+            "$uiDest = Join-Path $pkgRoot 'ui_assets'",
+            "New-Item -ItemType Directory -Force (Join-Path $uiDest 'icons') | Out-Null",
+            "foreach ($rel in @('api.js','client.js','index.html','panel.js','renderers.js','style.css','icons\\icon.svg','icons\\icon.ico','icons\\icon-16.png','icons\\icon-32.png','icons\\icon-48.png','icons\\icon-128.png','icons\\icon-256.png')) {",
+            "    $src = Join-Path \"$dir\\extension\\src\" $rel",
+            "    if (Test-Path $src) { Copy-Item $src (Join-Path $uiDest $rel) -Force }",
+            "}",
+            "$skillSrc = \"$dir\\skills\\gemini-bridge-local-code\"",
+            "if (Test-Path $skillSrc) {",
+            "    $skillDest = Join-Path $pkgRoot 'skills\\gemini-bridge-local-code'",
+            "    New-Item -ItemType Directory -Force $skillDest | Out-Null",
+            "    Copy-Item (Join-Path $skillSrc '*') $skillDest -Recurse -Force",
+            "}",
+            "$bridge = \"$venv\\Scripts\\gemini-bridge.exe\"",
+            "& $bridge init",
+            "if ($LASTEXITCODE -ne 0) { throw 'gemini-bridge init failed.' }",
+            "& $bridge install-host",
+            "if ($LASTEXITCODE -ne 0) { throw 'gemini-bridge install-host failed.' }"
+        ]
+    },
+    "bin": "venv\\Scripts\\gemini-bridge.exe",
+    "shortcuts": [
+        [
+            "venv\\Scripts\\pythonw.exe",
+            "Gemini Bridge",
+            "-m gemini_bridge.cli app",
+            "extension\\src\\icons\\icon.ico"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/Sword-New-New/Gemini-Bridge"
+    },
+    "autoupdate": {
+        "url": [
+            "https://github.com/Sword-New-New/Gemini-Bridge/archive/refs/tags/v$version.zip",
+            "https://github.com/Sword-New-New/Gemini-Bridge/releases/download/v$version/gemini-bridge-chromium.zip"
+        ],
+        "extract_dir": [
+            "Gemini-Bridge-$version",
+            ""
+        ]
+    }
+}
