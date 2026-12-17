@@ -1,5 +1,5 @@
 {
-    "version": "0.2.5",
+    "version": "0.2.7",
     "description": "A bridge solution designed for Gemini that uses MCP to remotely access your PC's file system or execute scripts.",
     "homepage": "https://github.com/Sword-New-New/Gemini-Bridge",
     "license": "MIT",
@@ -13,15 +13,15 @@
         "Cloudflare Tunnel": "cloudflared"
     },
     "url": [
-        "https://github.com/Sword-New-New/Gemini-Bridge/archive/refs/tags/v0.2.5.zip",
-        "https://github.com/Sword-New-New/Gemini-Bridge/releases/download/v0.2.5/gemini-bridge-chromium.zip"
+        "https://github.com/Sword-New-New/Gemini-Bridge/archive/refs/tags/v0.2.7.zip",
+        "https://github.com/Sword-New-New/Gemini-Bridge/releases/download/v0.2.7/gemini-bridge-chromium.zip"
     ],
     "hash": [
-        "c681aaea47b4b6ef65af5b5c8cec9340aabb817aba9d7ac1cbb599bad7ac495f",
-        "ff4d2d3884ebb1352d132f635484292c35aa6648842f7cfbda6dc2a65c7dfff6"
+        "451f71a00ea0a34c4ae3250d9e28841f45e191aeaed30726815800bf73d53690",
+        "b5a6848c847b32a711d8cd470bd5a3a97164d224701ece477d9d728d25aaa9a4"
     ],
     "extract_dir": [
-        "Gemini-Bridge-0.2.5",
+        "Gemini-Bridge-0.2.7",
         ""
     ],
     "extract_to": [
