@@ -1,10 +1,10 @@
 {
-    "version": "26.08.03",
+    "version": "27.01.01",
     "description": "小黄条：可嵌入 Windows 桌面的跨平台待办清单。",
     "homepage": "https://www.yynote.cn",
     "license": "Freeware",
     "url": "https://d.yynote.cn/windows/YYNote.exe",
-    "hash": "9ea986ddbebf2e485a2d3c595aee1a19c03733f3d35e219d63c89106b946c201",
+    "hash": "68ed4a163e163cee2698382ffe69cb717d1c893237304c835686bcd2f9f30ad4",
     "pre_install": [
         "Rename-Item \"$dir\\YYNote.exe\" -NewName 'YYNote-setup.exe' -Force",
         "$cmdLine = \"`\"$dir\\YYNote-setup.exe`\" /qn APPDIR=$dir\"",
