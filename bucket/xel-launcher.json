@@ -1,5 +1,5 @@
 {
-    "version": "0.3.6",
+    "version": "0.3.7",
     "description": "A third-party launcher for Arknights and Arknights: Endfield.",
     "homepage": "https://github.com/lTinchl/Xel-Launcher",
     "license": "Apache-2.0",
@@ -11,8 +11,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/lTinchl/Xel-Launcher/releases/download/v0.3.6/XelLauncher.v0.3.6-Portable.zip",
-            "hash": "065408d5454d575015c04259b47da44acfe41be64e4c8839cd66c69fcecb50b7"
+            "url": "https://github.com/lTinchl/Xel-Launcher/releases/download/v0.3.7/XelLauncher-0.3.7-Portable.zip",
+            "hash": "451d624f6fc96635678110f811161597ef5fecc7d54e7e8a8d3afb4ad92499f0"
         }
     },
     "bin": "XelLauncher.exe",
@@ -31,7 +31,7 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/lTinchl/Xel-Launcher/releases/download/v$version/XelLauncher.v$version-Portable.zip"
+                "url": "https://github.com/lTinchl/Xel-Launcher/releases/download/v$version/XelLauncher-$version-Portable.zip"
             }
         },
         "hash": {
