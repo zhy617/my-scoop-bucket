@@ -23,9 +23,7 @@
         ]
     ],
     "persist": [
-        "games",
-        "img",
-        "logs"
+        "games"
     ],
     "checkver": "github",
     "autoupdate": {
