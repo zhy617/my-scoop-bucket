@@ -7,6 +7,7 @@
         "Choose the persistent games directory shown below when installing new games, and select the folder containing Arknights.exe or Endfield.exe to import an existing installation.",
         "Game library: $persist_dir\\games",
         "Xel Launcher stores settings, game paths, and account backups in %LOCALAPPDATA%\\XelLauncher by default.",
+        "Updates back up Data to $persist_dir\\Data and restore missing images and logs. Xel manages channel files.",
         "Use 'scoop update xel-launcher' to update the launcher."
     ],
     "architecture": {
@@ -24,6 +25,42 @@
     ],
     "persist": [
         "games"
+    ],
+    "pre_uninstall": [
+        "$data = Join-Path $dir 'Data'",
+        "$backup = Join-Path $persist_dir 'Data'",
+        "if (Test-Path -LiteralPath $data -PathType Container) {",
+        "    foreach ($path in @($data, $backup)) {",
+        "        if ((Test-Path -LiteralPath $path) -and ((Get-Item -LiteralPath $path -Force).Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw \"Expected a real directory: $path\" }",
+        "    }",
+        "    & robocopy.exe $data $backup /E /XJ /R:1 /W:1 /NFL /NDL /NJH /NJS /NP",
+        "    if ($LASTEXITCODE -ge 8) { throw \"Xel Launcher Data backup failed ($LASTEXITCODE)\" }",
+        "}"
+    ],
+    "post_install": [
+        "$data = Join-Path $dir 'Data'",
+        "$backup = Join-Path $persist_dir 'Data'",
+        "[IO.Directory]::CreateDirectory($data) | Out-Null",
+        "# Older manifests have no backup hook. Scoop retains the previous version on upgrade.",
+        "$roots = @($backup)",
+        "$previous = Get-Variable old_version -ValueOnly -ErrorAction SilentlyContinue",
+        "if ($previous -match '^\\d+(\\.\\d+)+$' -and $previous -ne $version) {",
+        "    $roots += Join-Path (Split-Path $dir) \"$previous\\Data\"",
+        "}",
+        "$roots += $persist_dir",
+        "# Keep packaged channels and migration markers under Xel's control.",
+        "foreach ($name in 'img', 'logs') {",
+        "    $target = Join-Path $data $name",
+        "    foreach ($root in $roots) {",
+        "        $source = Join-Path $root $name",
+        "        if (!(Test-Path -LiteralPath $source -PathType Container)) { continue }",
+        "        foreach ($path in @($data, $target, $root, $source)) {",
+        "            if ((Test-Path -LiteralPath $path) -and ((Get-Item -LiteralPath $path -Force).Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw \"Expected a real directory: $path\" }",
+        "        }",
+        "        & robocopy.exe $source $target /E /XJ /XC /XN /XO /R:1 /W:1 /NFL /NDL /NJH /NJS /NP",
+        "        if ($LASTEXITCODE -ge 8) { throw \"Xel Launcher $name restore failed ($LASTEXITCODE)\" }",
+        "    }",
+        "}"
     ],
     "checkver": "github",
     "autoupdate": {
